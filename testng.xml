@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Article API Suite" verbose="1" parallel="false">
+    <test name="TestArticle as user1">
+        <parameter name="loginUser" value="user1"/>
+        <classes>
+            <class name="api.tests.TestArticle2"/>
+        </classes>
+    </test>
+</suite>

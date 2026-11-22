@@ -1,0 +1,1 @@
+{"uuid":"11bfaae5-0088-41a4-9a4d-2a0c3c99f9ba","name":"createArticel","children":["8de9906a-278b-4a73-b490-0ad1a11aac50","c35b2b44-7530-40c4-bd41-b9625947ab00"],"befores":[{"name":"createArticleData","status":"passed","stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1795366442477,"stop":1795366442571}],"afters":[],"start":1795366442476,"stop":1795366443617}

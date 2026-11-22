@@ -7,12 +7,53 @@
   <version>1.0-SNAPSHOT</version>
   <name>hello-cicd</name>
   <url>http://maven.apache.org</url>
-  <dependencies>
+  <properties>
+      <maven.compiler.source>21</maven.compiler.source>
+      <maven.compiler.target>21</maven.compiler.target>
+      <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+    <dependencies>
+    <!-- REST Assured：接口自动化 -->
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.13.2</version>
-      <scope>test</scope>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>rest-assured</artifactId>
+        <version>5.5.7</version>
+        <scope>test</scope>
+    </dependency>
+
+    <!-- TestNG：测试框架 -->
+    <dependency>
+        <groupId>org.testng</groupId>
+        <artifactId>testng</artifactId>
+        <version>7.12.0</version>
+        <scope>test</scope>
+    </dependency>
+
+    <!-- Allure：TestNG 测试报告适配器 -->
+    <dependency>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-testng</artifactId>
+        <version>2.35.5</version>
+        <scope>test</scope>
+    </dependency>
+    <dependency>
+        <groupId>net.datafaker</groupId>
+        <artifactId>datafaker</artifactId>
+        <version>2.4.2</version>
+        <scope>test</scope>
+    </dependency>
+
+    <!-- Jackson：Java 对象与 JSON 相互转换 -->
+    <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>2.22.4</version>
+    </dependency>
+    <dependency>
+        <groupId>io.github.cdimascio</groupId>
+        <artifactId>dotenv-java</artifactId>
+        <version>3.2.0</version>
+        <scope>test</scope>
     </dependency>
   </dependencies>
   <build>
@@ -27,6 +68,25 @@
                         <mainClass>com.example.App</mainClass>
                     </manifest>
                 </archive>
+            </configuration>
+        </plugin>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.5.5</version>
+            <configuration>
+                <suiteXmlFiles>
+                    <suiteXmlFile>testng.xml</suiteXmlFile>
+                </suiteXmlFiles>
+            </configuration>
+        </plugin>
+        <plugin>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-maven</artifactId>
+            <version>2.12.0</version>
+            <configuration>
+                <reportVersion>2.39.0</reportVersion>
+                 <resultsDirectory>${project.basedir}/allure-results</resultsDirectory>
             </configuration>
         </plugin>
     </plugins>
