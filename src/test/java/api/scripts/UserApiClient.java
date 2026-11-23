@@ -5,7 +5,7 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import api.endpoints.ApiRoutes;
 import api.filters.AllureRequestResponseFilter;
-import api.payload.LoginRequest;
+import api.payload.requests.LoginRequest;
 
 public final class UserApiClient {
     private UserApiClient() {

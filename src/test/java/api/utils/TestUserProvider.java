@@ -1,7 +1,10 @@
 package api.utils;
 
-import api.payload.User;
-import api.payload.LoginRequest;
+import api.payload.requests.User;
+
+import java.io.UncheckedIOException;
+
+import api.payload.requests.LoginRequest;
 import io.github.cdimascio.dotenv.Dotenv;
 
 public final class TestUserProvider {
@@ -23,19 +26,30 @@ public final class TestUserProvider {
 
     }
 
+    private static String requireEnv(String key) {
+        String value = ENV.get(key);
+
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException(
+                    "Missing or blank required environment variable: " + key);
+        }
+
+        return value;
+    }
+
     public static LoginRequest getLoginRequest(String userName) {
 
         if ("admin".equals(userName)) {
-            String email = ENV.get("ADMIN_EMAIL");
-            String password = ENV.get("ADMIN_PASSWORD");
+            String email = requireEnv("ADMIN_EMAIL");
+            String password = requireEnv("ADMIN_PASSWORD");
             return createLoginRequest(email, password);
         } else if ("user1".equals(userName)) {
-            String email = ENV.get("USER1_EMAIL");
-            String password = ENV.get("USER1_PASSWORD");
+            String email = requireEnv("USER1_EMAIL");
+            String password = requireEnv("USER1_PASSWORD");
             return createLoginRequest(email, password);
         } else if ("user2".equals(userName)) {
-            String email = ENV.get("USER2_EMAIL");
-            String password = ENV.get("USER2_PASSWORD");
+            String email = requireEnv("USER2_EMAIL");
+            String password = requireEnv("USER2_PASSWORD");
             return createLoginRequest(email, password);
         } else {
             throw new IllegalArgumentException("Unknown test user: " + userName);

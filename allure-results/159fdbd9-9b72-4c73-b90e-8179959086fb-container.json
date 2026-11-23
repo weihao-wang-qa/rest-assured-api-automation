@@ -1,1 +1,0 @@
-{"uuid":"159fdbd9-9b72-4c73-b90e-8179959086fb","name":"api.tests.TestArticle","children":["cd58d1da-de85-4ce6-ac46-7a302636ccea"],"befores":[{"name":"beforeClass","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1795361146036,"stop":1795361150873}],"afters":[],"start":1795361145965,"stop":1795361151551}

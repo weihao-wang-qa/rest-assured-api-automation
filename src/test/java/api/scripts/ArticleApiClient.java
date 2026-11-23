@@ -5,7 +5,7 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import api.endpoints.ApiRoutes;
-import api.payload.ArticleRequest;
+import api.payload.requests.ArticleRequest;
 
 public class ArticleApiClient {
     public static Response createArticle(RequestSpecification requestSpec, ArticleRequest articleRequest) {

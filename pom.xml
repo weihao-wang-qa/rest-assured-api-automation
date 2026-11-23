@@ -10,7 +10,8 @@
   <properties>
       <maven.compiler.release>21</maven.compiler.release>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-      <allure.version>2.35.5</allure.version>
+      <allure.adapter.version>2.35.5</allure.adapter.version>
+      <allure.commandline.version>2.39.0</allure.commandline.version>
       <maven.compiler.plugin.version>3.14.1</maven.compiler.plugin.version>
       <maven.enforcer.plugin.version>3.6.2</maven.enforcer.plugin.version>
   </properties>
@@ -35,7 +36,7 @@
     <dependency>
         <groupId>io.qameta.allure</groupId>
         <artifactId>allure-testng</artifactId>
-        <version>${allure.version}</version>
+        <version>${allure.adapter.version}</version>
         <scope>test</scope>
     </dependency>
 
@@ -101,7 +102,7 @@
             <artifactId>allure-maven</artifactId>
             <version>2.12.0</version>
             <configuration>
-                <reportVersion>${allure.version}</reportVersion>
+                <reportVersion>${allure.commandline.version}</reportVersion>
                  <resultsDirectory>${project.basedir}/allure-results</resultsDirectory>
             </configuration>
         </plugin>

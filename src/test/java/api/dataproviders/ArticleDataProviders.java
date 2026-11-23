@@ -3,19 +3,18 @@ package api.dataproviders;
 import java.util.List;
 
 import org.testng.annotations.DataProvider;
-
-import api.payload.Article;
+import api.payload.requests.ArticleCrudData;
 import api.utils.JsonDataReader;
 
 public class ArticleDataProviders {
     @DataProvider(name = "createArticleData")
     public static Object[][] createArticleData() {
-        List<Article> articles = JsonDataReader.readList(
+        List<ArticleCrudData> crudDataList = JsonDataReader.readList(
                 "articles/article.json",
-                Article.class);
+                ArticleCrudData.class);
 
-        return articles.stream()
-                .map(article -> new Object[] { article })
+        return crudDataList.stream()
+                .map(crudData -> new Object[] { crudData })
                 .toArray(Object[][]::new);
     }
 }

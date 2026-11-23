@@ -9,7 +9,7 @@ import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import api.endpoints.ApiRoutes;
 import api.filters.AllureRequestResponseFilter;
-import api.payload.LoginRequest;
+import api.payload.requests.LoginRequest;
 import api.scripts.UserApiClient;
 import api.utils.TestUserProvider;
 

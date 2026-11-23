@@ -1,14 +1,30 @@
 [
   {
-    "title": "Article C",
-    "description": "Description A",
-    "body": "Body A",
-    "tagList": ["API", "java"]
+    "createArticle": {
+      "title": "Article H",
+      "description": "Description A",
+      "body": "Body A",
+      "tagList": ["API", "java"]
+    },
+    "updateArticle": {
+      "title": "Article H Updated",
+      "description": "Updated description A",
+      "body": "Updated body A",
+      "tagList": ["Updated-A"]
+    }
   },
   {
-    "title": "Article D",
-    "description": "Description B",
-    "body": "Body B",
-    "tagList": ["automation"]
+    "createArticle": {
+      "title": "Article I",
+      "description": "Description B",
+      "body": "Body B",
+      "tagList": ["automation"]
+    },
+    "updateArticle": {
+      "title": "Article I Updated",
+      "description": "Updated description B",
+      "body": "Updated body B",
+      "tagList": ["Updated-B"]
+    }
   }
 ]

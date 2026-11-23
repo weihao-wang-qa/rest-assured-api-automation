@@ -3,7 +3,7 @@
     <test name="Article CRUD as user1">
         <parameter name="loginUser" value="user1"/>
         <classes>
-            <class name="api.tests.TestArticle"/>
+            <class name="api.tests.ArticleCrudTest"/>
         </classes>
     </test>
 </suite>
