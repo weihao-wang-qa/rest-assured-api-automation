@@ -3,7 +3,7 @@ package api.dataproviders;
 import java.util.List;
 
 import org.testng.annotations.DataProvider;
-import api.payload.requests.ArticleCrudData;
+import api.testdata.ArticleCrudData;
 import api.utils.JsonDataReader;
 
 public class ArticleDataProviders {

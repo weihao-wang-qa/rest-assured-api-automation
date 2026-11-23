@@ -1,14 +1,12 @@
 package api.utils;
 
 import api.payload.requests.User;
-
-import java.io.UncheckedIOException;
-
 import api.payload.requests.LoginRequest;
 import io.github.cdimascio.dotenv.Dotenv;
 
 public final class TestUserProvider {
     private static final Dotenv ENV = Dotenv.configure()
+            .ignoreIfMissing()
             .load();
 
     private TestUserProvider() {
@@ -27,7 +25,11 @@ public final class TestUserProvider {
     }
 
     private static String requireEnv(String key) {
-        String value = ENV.get(key);
+        String value = System.getenv(key);
+
+        if (value == null || value.isBlank()) {
+            value = ENV.get(key);
+        }
 
         if (value == null || value.isBlank()) {
             throw new IllegalStateException(

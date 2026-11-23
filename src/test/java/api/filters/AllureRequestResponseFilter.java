@@ -16,22 +16,30 @@ public final class AllureRequestResponseFilter implements Filter {
             FilterContext context) {
         Object requestBody = request.getBody();
         String operation = request.getMethod() + " " + request.getURI();
-        attach(operation + " - Request", operation
-                + "\n\n" + redact(String.valueOf(requestBody)));
+        attach(operation + " - Request", request.getContentType(), redact(String.valueOf(requestBody)));
 
         try {
             Response response = context.next(request, responseSpecification);
-            attach(operation + " - Response", "Status: " + response.getStatusCode()
-                    + "\n\n" + redact(response.asPrettyString()));
+            attach(operation + " - Response", response.getContentType(), redact(response.asPrettyString()));
             return response;
         } catch (RuntimeException exception) {
-            attach(operation + " - Error", exception.toString());
+            attach(operation + " - Error", "text/plain", exception.toString());
             throw exception;
         }
     }
 
-    private static void attach(String name, String content) {
-        Allure.addAttachment(name, "text/plain", content);
+    private static void attach(String name, String contentType, String content) {
+        Allure.addAttachment(name, attachmentMimeType(contentType, content), content);
+    }
+
+    private static String attachmentMimeType(String contentType, String content) {
+        if (content == null || content.isBlank()) {
+            return "text/plain";
+        }
+        if (contentType != null && contentType.toLowerCase().contains("application/json")) {
+            return "application/json";
+        }
+        return "text/plain";
     }
 
     private static String redact(String content) {

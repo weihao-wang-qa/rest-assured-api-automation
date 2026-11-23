@@ -1,5 +1,8 @@
 package api.payload.responses;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ArticleResponse {
     private ArticleResponseBody article;
 

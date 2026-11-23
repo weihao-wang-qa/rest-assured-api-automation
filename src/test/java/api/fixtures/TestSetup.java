@@ -20,11 +20,13 @@ public class TestSetup {
     private static final int RESPONSE_TIMEOUT_MILLIS = 20_000;
 
     protected RequestSpecification spec;
+    protected String userName;
 
-    @Parameters("loginUser")
+    @Parameters({ "loginUser", "userName" })
     @BeforeClass(alwaysRun = true)
-    public void beforeClass(String userName) {
-        LoginRequest user = TestUserProvider.getLoginRequest(userName);
+    public void beforeClass(String loginUser, String userName) {
+        this.userName = userName;
+        LoginRequest user = TestUserProvider.getLoginRequest(loginUser);
         String token = UserApiClient.loginAndGetToken(user);
         spec = buildSpec(token);
     }

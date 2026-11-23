@@ -11,7 +11,7 @@ This Maven project is a practice-oriented REST API automation framework. It uses
 - Covers an article CRUD (create, read, update, delete) workflow
 - Attaches redacted request and response details to Allure reports
 - Applies shared connection and response timeouts
-- Includes a GitLab CI pipeline that preserves Surefire and Allure outputs
+- Can be integrated with GitHub Actions or Jenkins CI
 
 ## Prerequisites
 
@@ -23,7 +23,7 @@ Verify the local tools:
 
 ```bash
 java -version
-mvn -version
+.\mvnw.cmd --version
 ```
 
 ## Quick start
@@ -45,10 +45,10 @@ Copy-Item .env.example .env
 4. Run the suite:
 
 ```bash
-mvn test
+.\mvnw.cmd test
 ```
 
-The `.env` file contains sensitive data and is ignored by Git. In CI, create variables with the same names instead of committing credentials.
+The `.env` file contains sensitive data and is ignored by Git. In CI, configure variables with the same names in GitHub Secrets or Jenkins Credentials instead of committing credentials.
 
 ## Environment variables
 
@@ -66,13 +66,13 @@ System environment variables take precedence over `.env` values, so the same sou
 Run the full TestNG suite:
 
 ```bash
-mvn test
+.\mvnw.cmd test
 ```
 
 Build and open an Allure report:
 
 ```bash
-mvn allure:serve
+.\mvnw.cmd allure:serve
 ```
 
 Raw test results are written to `allure-results/`. This directory is generated output and must not be committed.
@@ -87,6 +87,7 @@ src/test/java/api/
 ├── fixtures/       # Test setup and shared RequestSpecification
 ├── payload/        # Request and response data objects
 ├── scripts/        # API client wrappers
+├── testdata/       # Test-scenario data objects
 ├── tests/          # TestNG test cases
 └── utils/          # JSON reader and test-user provider
 src/test/resources/
@@ -94,18 +95,29 @@ src/test/resources/
 └── allure.properties
 ```
 
-## GitLab CI
+## CI environments
 
-The included `.gitlab-ci.yml` uses a JDK 21 Maven image to run `mvn test`. It retains the following outputs after every job:
+Configuration is read from system environment variables first and falls back to `.env`. The same Java code can therefore run locally, in GitHub Actions, or in Jenkins without changes.
 
-- `allure-results/`, for Allure report generation;
-- `target/surefire-reports/`, for JUnit-style results and Surefire reports.
+Configure these environment variables in your CI platform:
 
-Configure `BASE_URL`, `USER1_EMAIL`, `USER1_PASSWORD`, and other required values as protected GitLab CI/CD variables. Never commit real credentials.
+```text
+BASE_URL
+USER1_EMAIL
+USER1_PASSWORD
+```
+
+Run the suite through Maven Wrapper on a Linux CI agent:
+
+```bash
+./mvnw --batch-mode test
+```
+
+Keep `allure-results/` and `target/surefire-reports/` as CI build artifacts. Never commit generated outputs or real credentials.
 
 ## Suggested next exercises
 
 - Add positive and negative API scenarios such as 401, 404, and 422.
 - Separate request DTOs from response DTOs so server-generated fields are not sent back to the API.
-- Generate unique article titles with UUID or Data Faker to avoid conflicts between runs.
+- Use fixed test data and verify a 404 after deletion to expose incomplete test-data cleanup.
 - Either split CRUD into independent API tests or explicitly retain it as an end-to-end workflow.

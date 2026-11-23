@@ -1,5 +1,8 @@
-package api.payload.requests;
+package api.testdata;
 
+import api.payload.requests.Article;
+
+/** Represents the create and update data for one Article CRUD test scenario. */
 public class ArticleCrudData {
     private Article createArticle;
     private Article updateArticle;
@@ -19,5 +22,4 @@ public class ArticleCrudData {
     public void setUpdateArticle(Article updateArticle) {
         this.updateArticle = updateArticle;
     }
-
 }

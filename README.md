@@ -11,7 +11,7 @@
 - 支持文章的创建、查询、更新、删除（CRUD）流程
 - 为 Allure 附加请求与响应详情，并对 `password`、`token` 字段脱敏
 - 统一设置连接超时和响应超时
-- 提供 GitLab CI 配置，保存 Surefire 与 Allure 测试产物
+- 可接入 GitHub Actions 或 Jenkins CI
 
 ## 环境要求
 
@@ -23,7 +23,7 @@
 
 ```bash
 java -version
-mvn -version
+.\mvnw.cmd --version
 ```
 
 ## 快速开始
@@ -45,10 +45,10 @@ Copy-Item .env.example .env
 4. 运行测试：
 
 ```bash
-mvn test
+.\mvnw.cmd test
 ```
 
-`.env` 含有敏感信息，已被 Git 忽略，不应提交。CI 中请在 GitLab 的 CI/CD Variables 配置同名变量，不要提交账号密码。
+`.env` 含有敏感信息，已被 Git 忽略，不应提交。CI 中请在 GitHub Secrets 或 Jenkins Credentials 中配置同名环境变量，不要提交账号密码。
 
 ## 环境变量
 
@@ -66,13 +66,13 @@ mvn test
 运行完整 TestNG 套件：
 
 ```bash
-mvn test
+.\mvnw.cmd test
 ```
 
 生成并打开 Allure 报告：
 
 ```bash
-mvn allure:serve
+.\mvnw.cmd allure:serve
 ```
 
 测试原始结果输出到 `allure-results/`；它是运行产物，已被忽略，不应提交到 Git。
@@ -87,6 +87,7 @@ src/test/java/api/
 ├── fixtures/       # 测试前置条件与统一 RequestSpecification
 ├── payload/        # 请求/响应数据对象
 ├── scripts/        # API 客户端封装
+├── testdata/       # 测试场景数据对象
 ├── tests/          # TestNG 测试用例
 └── utils/          # JSON 读取、测试账号提供者
 src/test/resources/
@@ -94,18 +95,29 @@ src/test/resources/
 └── allure.properties
 ```
 
-## GitLab CI
+## CI 环境
 
-项目提供 `.gitlab-ci.yml`，使用 JDK 21 容器运行 `mvn test`，并在任务结束后保留：
+项目优先从系统环境变量读取配置，读取不到时才使用本地 `.env`。因此无需修改 Java 代码，即可接入 GitHub Actions 或 Jenkins。
 
-- `allure-results/`：用于生成 Allure 报告；
-- `target/surefire-reports/`：JUnit 格式测试结果及 Surefire 报告。
+CI 中应配置：
 
-在 GitLab 项目中配置 `BASE_URL`、`USER1_EMAIL`、`USER1_PASSWORD` 等受保护变量后即可运行。不要将真实值写入仓库。
+```text
+BASE_URL
+USER1_EMAIL
+USER1_PASSWORD
+```
+
+Linux CI Agent 中使用 Maven Wrapper：
+
+```bash
+./mvnw --batch-mode test
+```
+
+将 `allure-results/` 和 `target/surefire-reports/` 保存为 CI 构建产物；不要提交测试产物或真实凭据。
 
 ## 后续练习建议
 
 - 为每个接口增加正常与异常场景，例如 401、404、422。
 - 将请求 DTO 和响应 DTO 分离，避免把服务端生成字段提交回 API。
-- 用唯一标题（UUID 或 Data Faker）避免多次执行时的测试数据冲突。
+- 使用固定测试数据，并验证删除后返回 404，以暴露不完整的数据清理。
 - 将 CRUD 流程拆成独立可运行的接口测试，或明确保留为端到端流程测试。

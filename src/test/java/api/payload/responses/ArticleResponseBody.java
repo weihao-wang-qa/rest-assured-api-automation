@@ -1,7 +1,10 @@
 package api.payload.responses;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import java.util.List;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ArticleResponseBody {
 
     private String title;
@@ -12,7 +15,7 @@ public class ArticleResponseBody {
     private String createdAt;
     private String updatedAt;
     private Boolean favorited;
-    private int favoritesCount;
+    private Integer favoritesCount;
     private AuthorResponse author;
 
     public AuthorResponse getAuthor() {
@@ -87,11 +90,11 @@ public class ArticleResponseBody {
         this.favorited = favorited;
     }
 
-    public int getFavoritesCount() {
+    public Integer getFavoritesCount() {
         return favoritesCount;
     }
 
-    public void setFavoritesCount(int favoritesCount) {
+    public void setFavoritesCount(Integer favoritesCount) {
         this.favoritesCount = favoritesCount;
     }
 

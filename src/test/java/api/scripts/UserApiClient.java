@@ -6,6 +6,7 @@ import io.restassured.response.Response;
 import api.endpoints.ApiRoutes;
 import api.filters.AllureRequestResponseFilter;
 import api.payload.requests.LoginRequest;
+import static org.testng.Assert.assertNotNull;
 
 public final class UserApiClient {
     private UserApiClient() {
@@ -30,6 +31,8 @@ public final class UserApiClient {
 
         Response response = login(loginRequest);
         response.then().statusCode(200);
-        return response.jsonPath().getString("user.token");
+        String token = response.jsonPath().getString("user.token");
+        assertNotNull(token, "Login response token must not be null");
+        return token;
     }
 }

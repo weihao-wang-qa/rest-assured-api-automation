@@ -6,8 +6,14 @@ import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import api.endpoints.ApiRoutes;
 import api.payload.requests.ArticleRequest;
+import io.qameta.allure.Step;
 
-public class ArticleApiClient {
+public final class ArticleApiClient {
+
+    private ArticleApiClient() {
+    }
+
+    @Step("Create article")
     public static Response createArticle(RequestSpecification requestSpec, ArticleRequest articleRequest) {
         Response response = given()
                 .spec(requestSpec)
@@ -20,6 +26,7 @@ public class ArticleApiClient {
         return response;
     }
 
+    @Step("Get article by slug")
     public static Response getArticle(RequestSpecification requestSpec, String slugId) {
         Response response = given()
                 .spec(requestSpec)
@@ -29,6 +36,7 @@ public class ArticleApiClient {
         return response;
     }
 
+    @Step("Update article")
     public static Response updateArticle(RequestSpecification requestSpec, ArticleRequest articleRequest,
             String slugId) {
         Response response = given()
@@ -43,6 +51,7 @@ public class ArticleApiClient {
         return response;
     }
 
+    @Step("Delete article")
     public static Response deleteArticle(RequestSpecification requestSpec, String slugId) {
         Response response = given()
                 .spec(requestSpec)

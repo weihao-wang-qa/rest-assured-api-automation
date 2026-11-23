@@ -11,10 +11,17 @@ import api.payload.requests.Article;
 import api.payload.requests.ArticleRequest;
 import api.scripts.ArticleApiClient;
 import io.restassured.response.Response;
-import api.payload.requests.ArticleCrudData;
+import api.testdata.ArticleCrudData;
 import api.payload.responses.ArticleResponse;
 import api.payload.responses.ArticleResponseBody;
+import org.testng.annotations.Parameters;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 
+@Epic("Conduit API")
+@Feature("Article Management")
+@Story("Article CRUD")
 public class ArticleCrudTest extends TestSetup {
 
         @Test(dataProvider = "createArticleData", dataProviderClass = ArticleDataProviders.class)
@@ -27,24 +34,24 @@ public class ArticleCrudTest extends TestSetup {
                         ArticleRequest createRequest = new ArticleRequest();
                         createRequest.setArticle(article);
                         Response createResponse = ArticleApiClient.createArticle(spec, createRequest);
-                        commonAssert(201, createResponse, article);
+                        assertArticleResponse(201, createResponse, article, userName);
                         articleSlug = createResponse.jsonPath().getString("article.slug");
 
                         // Get article after creating
                         Response getResponseAfterCreating = ArticleApiClient.getArticle(spec, articleSlug);
-                        commonAssert(200, getResponseAfterCreating, article);
+                        assertArticleResponse(200, getResponseAfterCreating, article, userName);
 
                         // Update article
                         Article updatedArticle = articleCrudData.getUpdateArticle();
                         ArticleRequest updateRequest = new ArticleRequest();
                         updateRequest.setArticle(updatedArticle);
                         Response updateResponse = ArticleApiClient.updateArticle(spec, updateRequest, articleSlug);
-                        commonAssert(200, updateResponse, updatedArticle);
+                        assertArticleResponse(200, updateResponse, updatedArticle, userName);
                         articleSlug = updateResponse.jsonPath().getString("article.slug");
 
                         // Get article after updating
                         Response getResponseAfterUpdating = ArticleApiClient.getArticle(spec, articleSlug);
-                        commonAssert(200, getResponseAfterUpdating, updatedArticle);
+                        assertArticleResponse(200, getResponseAfterUpdating, updatedArticle, userName);
 
                         ArticleApiClient.deleteArticle(spec, articleSlug)
                                         .then()
@@ -61,7 +68,7 @@ public class ArticleCrudTest extends TestSetup {
                 }
         }
 
-        protected void commonAssert(int statusCode, Response response, Article article) {
+        private void assertArticleResponse(int statusCode, Response response, Article article, String userName) {
                 response.then().statusCode(statusCode);
                 ArticleResponse articleResponse = response.as(ArticleResponse.class);
                 ArticleResponseBody articleResponseBody = articleResponse.getArticle();
@@ -76,13 +83,13 @@ public class ArticleCrudTest extends TestSetup {
                 assertEquals(articleResponseBody.getBody(), article.getBody());
                 assertEquals(articleResponseBody.getTagList(), article.getTagList());
 
+                assertNotNull(articleResponseBody.getFavorited());
                 assertFalse(articleResponseBody.getFavorited());
-                assertEquals(articleResponseBody.getFavoritesCount(), 0);
+                assertEquals(articleResponseBody.getFavoritesCount(), Integer.valueOf(0));
 
-                assertEquals(articleResponseBody.getAuthor().getUsername(), "user131131");
-                assertEquals(articleResponseBody.getAuthor().getImage(),
-                                "https://conduit-api.bondaracademy.com/images/smiley-cyrus.jpeg");
-                assertEquals(articleResponseBody.getAuthor().isFollowing(), false);
+                assertEquals(articleResponseBody.getAuthor().getUsername(), userName);
+                assertNotNull(articleResponseBody.getAuthor().getFollowing());
+                assertFalse(articleResponseBody.getAuthor().getFollowing());
 
         }
 

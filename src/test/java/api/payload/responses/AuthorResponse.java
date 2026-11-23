@@ -1,5 +1,8 @@
 package api.payload.responses;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class AuthorResponse {
 
     private String username;
@@ -31,11 +34,11 @@ public class AuthorResponse {
         this.image = image;
     }
 
-    public boolean isFollowing() {
+    public Boolean getFollowing() {
         return following;
     }
 
-    public void setFollowing(boolean following) {
+    public void setFollowing(Boolean following) {
         this.following = following;
     }
 
