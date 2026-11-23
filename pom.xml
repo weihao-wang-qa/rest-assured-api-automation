@@ -8,9 +8,11 @@
   <name>hello-cicd</name>
   <url>http://maven.apache.org</url>
   <properties>
-      <maven.compiler.source>21</maven.compiler.source>
-      <maven.compiler.target>21</maven.compiler.target>
+      <maven.compiler.release>21</maven.compiler.release>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+      <allure.version>2.35.5</allure.version>
+      <maven.compiler.plugin.version>3.14.1</maven.compiler.plugin.version>
+      <maven.enforcer.plugin.version>3.6.2</maven.enforcer.plugin.version>
   </properties>
     <dependencies>
     <!-- REST Assured：接口自动化 -->
@@ -33,13 +35,7 @@
     <dependency>
         <groupId>io.qameta.allure</groupId>
         <artifactId>allure-testng</artifactId>
-        <version>2.35.5</version>
-        <scope>test</scope>
-    </dependency>
-    <dependency>
-        <groupId>net.datafaker</groupId>
-        <artifactId>datafaker</artifactId>
-        <version>2.4.2</version>
+        <version>${allure.version}</version>
         <scope>test</scope>
     </dependency>
 
@@ -48,6 +44,7 @@
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-databind</artifactId>
         <version>2.22.4</version>
+        <scope>test</scope>
     </dependency>
     <dependency>
         <groupId>io.github.cdimascio</groupId>
@@ -60,14 +57,33 @@
     <plugins>
         <plugin>
             <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-jar-plugin</artifactId>
-            <version>3.4.2</version>
+            <artifactId>maven-enforcer-plugin</artifactId>
+            <version>${maven.enforcer.plugin.version}</version>
+            <executions>
+                <execution>
+                    <id>enforce-build-requirements</id>
+                    <goals>
+                        <goal>enforce</goal>
+                    </goals>
+                    <configuration>
+                        <rules>
+                            <requireJavaVersion>
+                                <version>[21,22)</version>
+                            </requireJavaVersion>
+                            <requireMavenVersion>
+                                <version>[3.9,)</version>
+                            </requireMavenVersion>
+                        </rules>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>${maven.compiler.plugin.version}</version>
             <configuration>
-                <archive>
-                    <manifest>
-                        <mainClass>com.example.App</mainClass>
-                    </manifest>
-                </archive>
+                <release>${maven.compiler.release}</release>
             </configuration>
         </plugin>
         <plugin>
@@ -85,7 +101,7 @@
             <artifactId>allure-maven</artifactId>
             <version>2.12.0</version>
             <configuration>
-                <reportVersion>2.39.0</reportVersion>
+                <reportVersion>${allure.version}</reportVersion>
                  <resultsDirectory>${project.basedir}/allure-results</resultsDirectory>
             </configuration>
         </plugin>

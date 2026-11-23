@@ -2,3 +2,9 @@ target/
 .vscode/
 *.class
 .env
+
+allure-results/
+allure-report/
+.allure/
+.m2/
+logs/

@@ -4,10 +4,10 @@ import static io.restassured.RestAssured.*;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
-import api.endpoints.Routes;
+import api.endpoints.ApiRoutes;
 import api.payload.ArticleRequest;
 
-public class ArticleEndpoints {
+public class ArticleApiClient {
     public static Response createArticle(RequestSpecification requestSpec, ArticleRequest articleRequest) {
         Response response = given()
                 .spec(requestSpec)
@@ -15,7 +15,7 @@ public class ArticleEndpoints {
                 .accept(ContentType.JSON)
                 .body(articleRequest)
                 .when()
-                .post(Routes.create_article_url);
+                .post(ApiRoutes.CREATE_ARTICLE);
 
         return response;
     }
@@ -23,9 +23,9 @@ public class ArticleEndpoints {
     public static Response getArticle(RequestSpecification requestSpec, String slugId) {
         Response response = given()
                 .spec(requestSpec)
-                .pathParam("slugId", slugId)
+                .pathParam("slug", slugId)
                 .when()
-                .get(Routes.get_article_url);
+                .get(ApiRoutes.GET_ARTICLE);
         return response;
     }
 
@@ -35,10 +35,10 @@ public class ArticleEndpoints {
                 .spec(requestSpec)
                 .contentType(ContentType.JSON)
                 .accept(ContentType.JSON)
-                .pathParam("slugId", slugId)
+                .pathParam("slug", slugId)
                 .body(articleRequest)
                 .when()
-                .put(Routes.put_article_url);
+                .put(ApiRoutes.UPDATE_ARTICLE);
 
         return response;
     }
@@ -46,9 +46,9 @@ public class ArticleEndpoints {
     public static Response deleteArticle(RequestSpecification requestSpec, String slugId) {
         Response response = given()
                 .spec(requestSpec)
-                .pathParam("slugId", slugId)
+                .pathParam("slug", slugId)
                 .when()
-                .delete(Routes.delete_article_url);
+                .delete(ApiRoutes.DELETE_ARTICLE);
         return response;
     }
 

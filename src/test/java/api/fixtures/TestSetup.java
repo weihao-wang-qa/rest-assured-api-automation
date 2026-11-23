@@ -3,29 +3,44 @@ package api.fixtures;
 import org.testng.annotations.BeforeClass;
 
 import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.config.HttpClientConfig;
+import io.restassured.config.RestAssuredConfig;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
-import api.payload.UserObject;
-import api.scripts.UserLogin;
-import api.utils.GetUser;
+import api.endpoints.ApiRoutes;
+import api.filters.AllureRequestResponseFilter;
+import api.payload.LoginRequest;
+import api.scripts.UserApiClient;
+import api.utils.TestUserProvider;
+
 import org.testng.annotations.Parameters;
 
 public class TestSetup {
+    private static final int CONNECTION_TIMEOUT_MILLIS = 10_000;
+    private static final int RESPONSE_TIMEOUT_MILLIS = 20_000;
 
     protected RequestSpecification spec;
 
     @Parameters("loginUser")
     @BeforeClass(alwaysRun = true)
     public void beforeClass(String userName) {
-        UserObject user = GetUser.getUser(userName);
-        String token = UserLogin.getToken(user);
+        LoginRequest user = TestUserProvider.getLoginRequest(userName);
+        String token = UserApiClient.loginAndGetToken(user);
         spec = buildSpec(token);
     }
 
     protected static RequestSpecification buildSpec(String token) {
         return new RequestSpecBuilder()
+                .setBaseUri(ApiRoutes.BASE_URL)
                 .setContentType(ContentType.JSON)
+                .setAccept(ContentType.JSON)
                 .addHeader("Authorization", "Token " + token)
+                .addFilter(new AllureRequestResponseFilter())
+                .setConfig(RestAssuredConfig.config()
+                        .httpClient(HttpClientConfig.httpClientConfig()
+                                .setParam("http.connection.timeout", CONNECTION_TIMEOUT_MILLIS)
+                                .setParam("http.socket.timeout", RESPONSE_TIMEOUT_MILLIS)
+                                .setParam("http.connection-manager.timeout", (long) RESPONSE_TIMEOUT_MILLIS)))
                 .build();
     }
 

@@ -1,81 +1,78 @@
 package api.tests;
 
+import static org.hamcrest.Matchers.equalTo;
+
 import java.util.List;
 
 import org.testng.annotations.Test;
 
+import api.dataproviders.ArticleDataProviders;
 import api.fixtures.TestSetup;
 import api.payload.Article;
 import api.payload.ArticleRequest;
+import api.scripts.ArticleApiClient;
 import io.restassured.response.Response;
-import api.scripts.*;
-import api.dataproviders.ArticleDataProviders;
 
 public class TestArticle extends TestSetup {
 
-    private String slugId;
+    @Test(dataProvider = "createArticleData", dataProviderClass = ArticleDataProviders.class)
+    public void shouldCreateReadUpdateAndDeleteArticle(Article article) {
+        String articleSlug = null;
 
-    @Test
-    public void createArticel() {
+        try {
+            ArticleRequest createRequest = new ArticleRequest();
+            createRequest.setArticle(article);
 
-        Article article = new Article();
-        article.setTitle("abctest10");
-        article.setDescription("abctest1");
-        article.setBody("abctest1");
-        article.setTagList(List.of("abc"));
+            Response createResponse = ArticleApiClient.createArticle(spec, createRequest);
+            createResponse.then()
+                    .statusCode(201)
+                    .body("article.title", equalTo(article.getTitle()))
+                    .body("article.description", equalTo(article.getDescription()))
+                    .body("article.body", equalTo(article.getBody()))
+                    .body("article.tagList", equalTo(article.getTagList()));
 
-        ArticleRequest articleRequest = new ArticleRequest();
-        articleRequest.setArticle(article);
-        Response res = ArticleEndpoints.createArticle(spec, articleRequest);
-        res.then()
-                .statusCode(201)
-                .log().all();
+            articleSlug = createResponse.jsonPath().getString("article.slug");
 
-        slugId = res.jsonPath().getString("article.slug");
-        System.out.println("slugId = " + slugId);
+            ArticleApiClient.getArticle(spec, articleSlug)
+                    .then()
+                    .statusCode(200)
+                    .body("article.slug", equalTo(articleSlug))
+                    .body("article.title", equalTo(article.getTitle()));
+
+            Article updatedArticle = new Article();
+            updatedArticle.setTitle("Updated article");
+            updatedArticle.setDescription("Updated description");
+            updatedArticle.setBody("Updated body");
+            updatedArticle.setTagList(List.of("Updated"));
+
+            ArticleRequest updateRequest = new ArticleRequest();
+            updateRequest.setArticle(updatedArticle);
+            Response updateResponse = ArticleApiClient.updateArticle(spec, updateRequest, articleSlug);
+            updateResponse.then()
+                    .statusCode(200)
+                    .body("article.title", equalTo(updatedArticle.getTitle()))
+                    .body("article.description", equalTo(updatedArticle.getDescription()))
+                    .body("article.body", equalTo(updatedArticle.getBody()))
+                    .body("article.tagList", equalTo(updatedArticle.getTagList()));
+
+            articleSlug = updateResponse.jsonPath().getString("article.slug");
+            ArticleApiClient.getArticle(spec, articleSlug)
+                    .then()
+                    .statusCode(200)
+                    .body("article.title", equalTo(updatedArticle.getTitle()));
+
+            ArticleApiClient.deleteArticle(spec, articleSlug)
+                    .then()
+                    .statusCode(204);
+
+            ArticleApiClient.getArticle(spec, articleSlug)
+                    .then()
+                    .statusCode(404);
+            articleSlug = null;
+        } finally {
+            if (articleSlug != null) {
+                ArticleApiClient.deleteArticle(spec, articleSlug);
+            }
+        }
     }
-
-    @Test(dependsOnMethods = "createArticel")
-    public void getArticle() {
-        Response res = ArticleEndpoints.getArticle(spec, slugId);
-        res.then()
-                .statusCode(200)
-                .log().all();
-    }
-
-    @Test(dependsOnMethods = "getArticle")
-    public void updateArticle() {
-
-        Article article = new Article();
-        article.setTitle("abctest11");
-        article.setDescription("abctest2");
-        article.setBody("abctest5");
-        article.setTagList(List.of("abc1"));
-        article.setSlug(slugId);
-
-        ArticleRequest articleRequest = new ArticleRequest();
-        articleRequest.setArticle(article);
-        Response res = ArticleEndpoints.updateArticle(spec, articleRequest, slugId);
-        res.then()
-                .log().all()
-                .statusCode(200);
-
-        slugId = res.jsonPath().getString("article.slug");
-        System.out.println("slugId = " + slugId);
-
-        Response res2 = ArticleEndpoints.getArticle(spec, slugId);
-        res2.then()
-                .statusCode(200)
-                .log().all();
-
-    }
-
-    @Test(dependsOnMethods = "updateArticle")
-    public void deleteArticle() {
-        Response res = ArticleEndpoints.deleteArticle(spec, slugId);
-        res.then()
-                .statusCode(204)
-                .log().all();
-    }
-
 }

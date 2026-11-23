@@ -1,6 +1,6 @@
 package api.payload;
 
-public class UserObject {
+public class LoginRequest {
     private User user;
 
     public User getUser() {
