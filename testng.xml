@@ -1,5 +1,5 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Article API Suite" verbose="1" parallel="false">
+<suite name="Article API Suite" verbose="1" parallel="tests" thread-count="3">
     <test name="Article CRUD as user1">
         <parameter name="loginUser" value="user1" />
         <parameter name="userName" value="user131131"/>
@@ -7,4 +7,16 @@
             <class name="api.tests.ArticleCrudTest"/>
         </classes>
     </test>
+     <test name="Create Article Schema as user2">
+        <parameter name="loginUser" value="user2" />
+        <parameter name="userName" value="user1341114144" />
+        <classes>
+            <class name="api.tests.CreateArticleSchemaTest" />
+        </classes>
+    </test>
+    <test name="HTTP Request Parameter Practice">
+    <classes>
+        <class name="api.tests.HttpRequestParametersPracticeTest" />
+    </classes>
+</test>
 </suite>

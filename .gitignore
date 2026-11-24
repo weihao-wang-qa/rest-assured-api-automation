@@ -1,10 +1,18 @@
 target/
 .vscode/
+.idea/
 *.class
+*.iml
 .env
+.env.*
+!.env.example
 
 allure-results/
 allure-report/
 .allure/
 .m2/
+test-output/
 logs/
+*.log
+.DS_Store
+Thumbs.db

@@ -14,12 +14,20 @@
       <allure.commandline.version>2.39.0</allure.commandline.version>
       <maven.compiler.plugin.version>3.14.1</maven.compiler.plugin.version>
       <maven.enforcer.plugin.version>3.6.2</maven.enforcer.plugin.version>
+      <aspectj.version>1.9.25.1</aspectj.version>
   </properties>
     <dependencies>
     <!-- REST Assured：接口自动化 -->
     <dependency>
         <groupId>io.rest-assured</groupId>
         <artifactId>rest-assured</artifactId>
+        <version>5.5.7</version>
+        <scope>test</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>json-schema-validator</artifactId>
         <version>5.5.7</version>
         <scope>test</scope>
     </dependency>
@@ -92,10 +100,18 @@
             <artifactId>maven-surefire-plugin</artifactId>
             <version>3.5.5</version>
             <configuration>
+                <argLine>-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
                 <suiteXmlFiles>
                     <suiteXmlFile>testng.xml</suiteXmlFile>
                 </suiteXmlFiles>
             </configuration>
+            <dependencies>
+                <dependency>
+                    <groupId>org.aspectj</groupId>
+                    <artifactId>aspectjweaver</artifactId>
+                    <version>${aspectj.version}</version>
+                </dependency>
+            </dependencies>
         </plugin>
         <plugin>
             <groupId>io.qameta.allure</groupId>
