@@ -15,6 +15,7 @@
       <maven.compiler.plugin.version>3.14.1</maven.compiler.plugin.version>
       <maven.enforcer.plugin.version>3.6.2</maven.enforcer.plugin.version>
       <aspectj.version>1.9.25.1</aspectj.version>
+      <testng.suite.file>testng.xml</testng.suite.file>
   </properties>
     <dependencies>
     <!-- REST Assured：接口自动化 -->
@@ -102,7 +103,7 @@
             <configuration>
                 <argLine>-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
                 <suiteXmlFiles>
-                    <suiteXmlFile>testng.xml</suiteXmlFile>
+                    <suiteXmlFile>${testng.suite.file}</suiteXmlFile>
                 </suiteXmlFiles>
             </configuration>
             <dependencies>

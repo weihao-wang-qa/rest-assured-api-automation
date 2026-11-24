@@ -69,6 +69,14 @@ Run the full TestNG suite:
 .\mvnw.cmd test
 ```
 
+The default suite runs only the core Conduit API tests. The HTTPBin syntax exercises are tagged
+as the `practice` group and run separately, so a public echo service cannot make the core suite
+flaky:
+
+```powershell
+.\mvnw.cmd "-Dtestng.suite.file=testng-practice.xml" test
+```
+
 Build and open an Allure report:
 
 ```bash
@@ -99,12 +107,15 @@ src/test/resources/
 
 Configuration is read from system environment variables first and falls back to `.env`. The same Java code can therefore run locally, in GitHub Actions, or in Jenkins without changes.
 
-Configure these environment variables in your CI platform:
+The included GitHub Actions workflow, `.github/workflows/api-tests.yml`, runs the core suite on
+pushes to `main` and by manual dispatch. Configure these repository secrets before enabling it:
 
 ```text
 BASE_URL
 USER1_EMAIL
 USER1_PASSWORD
+USER2_EMAIL
+USER2_PASSWORD
 ```
 
 Run the suite through Maven Wrapper on a Linux CI agent:

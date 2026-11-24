@@ -23,7 +23,7 @@ public class HttpRequestParametersPracticeTest {
     private static final String UPLOAD_RESOURCE = "practice/upload-sample.txt";
     private static final String UPLOAD_CONTENT = "REST Assured multipart upload practice.";
 
-    @Test
+    @Test(groups = "practice")
     public void shouldSendQueryParameters() {
         sendQueryParametersRequest();
     }
@@ -42,7 +42,7 @@ public class HttpRequestParametersPracticeTest {
                 .body("args.level", equalTo("practice"));
     }
 
-    @Test
+    @Test(groups = "practice")
     public void shouldSendUrlEncodedFormParameters() {
         sendUrlEncodedFormParametersRequest();
     }
@@ -62,7 +62,7 @@ public class HttpRequestParametersPracticeTest {
                 .body("form.purpose", equalTo("form-param"));
     }
 
-    @Test
+    @Test(groups = "practice")
     public void shouldUploadMultipartFile() throws Exception {
         try (InputStream uploadFile = getClass().getClassLoader().getResourceAsStream(UPLOAD_RESOURCE)) {
             assertNotNull(uploadFile, "Practice upload resource must be available on the classpath");

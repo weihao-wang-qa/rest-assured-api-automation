@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="HTTP Request Parameter Practice" verbose="1" parallel="false">
+    <test name="HTTPBin syntax exercises">
+        <groups>
+            <run>
+                <include name="practice" />
+            </run>
+        </groups>
+        <classes>
+            <class name="api.tests.HttpRequestParametersPracticeTest" />
+        </classes>
+    </test>
+</suite>

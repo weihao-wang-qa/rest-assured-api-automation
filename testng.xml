@@ -7,16 +7,11 @@
             <class name="api.tests.ArticleCrudTest"/>
         </classes>
     </test>
-     <test name="Create Article Schema as user2">
+    <test name="Create Article Schema as user2">
         <parameter name="loginUser" value="user2" />
         <parameter name="userName" value="user1341114144" />
         <classes>
             <class name="api.tests.CreateArticleSchemaTest" />
         </classes>
     </test>
-    <test name="HTTP Request Parameter Practice">
-    <classes>
-        <class name="api.tests.HttpRequestParametersPracticeTest" />
-    </classes>
-</test>
 </suite>
