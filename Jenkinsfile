@@ -70,6 +70,20 @@ pipeline {
             }
         }
 
+        stage('Verify Docker permission') {
+            steps {
+                sh '''
+                    set -eu
+                    echo '===== USER ====='
+                    id
+                    echo '===== DOCKER SOCKET ====='
+                    ls -l /var/run/docker.sock
+                    echo '===== DOCKER ACCESS ====='
+                    docker ps
+                '''
+            }
+        }
+
         stage('Build test runner image') {
             steps {
                 sh '''
