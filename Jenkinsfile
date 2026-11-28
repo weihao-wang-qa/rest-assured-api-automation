@@ -1,13 +1,17 @@
 pipeline {
-    // In this learning setup, the only available executor is the Jenkins Controller.
-    agent any
+    // Run this Pipeline only on an online Jenkins node labelled "qa-agent".
+    agent {
+        label 'qa-agent'
+    }
 
     options {
         skipDefaultCheckout(true)
         timestamps()
         disableConcurrentBuilds()
-        buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '10'))
+        buildDiscarder(logRotator(numToKeepStr: '2', artifactNumToKeepStr: '1'))
     }
+
+    triggers { cron('* * * * *') }
 
     // These parameters are exposed to the build as environment variables.
     // Passwords remain in Jenkins Credentials and are bound only during the test step.
@@ -37,6 +41,9 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
+                // Maven clean removes target only. Clear the whole job workspace so
+                // root-level allure-results and test-output cannot leak into this build.
+                deleteDir()
                 // Uses the repository URL and GitHub credential configured on the Jenkins job.
                 checkout scm
             }
@@ -46,7 +53,18 @@ pipeline {
             steps {
                 sh '''
                     set -eu
+                    echo '===== Execution Environment ====='
+                    echo "Hostname: $(hostname)"
+                    echo "User: $(whoami)"
+                    echo "Working Directory: $(pwd)"
+                    if hostname -I >/dev/null 2>&1; then
+                        echo "IP Addresses: $(hostname -I)"
+                    else
+                        echo 'IP Addresses: unavailable on this operating system'
+                    fi
+                    echo '===== Java Version ====='
                     java -version
+                    echo '===== Git Version ====='
                     git --version
                     chmod +x mvnw
 
@@ -94,8 +112,10 @@ pipeline {
 
     post {
         always {
+            // TestNG writes one JUnit report per test class here. Do not also
+            // publish Surefire's aggregate TEST-TestSuite.xml, or cases duplicate.
             junit allowEmptyResults: true,
-                  testResults: '**/TEST-*.xml'
+                  testResults: 'target/surefire-reports/junitreports/TEST-*.xml'
 
             // Publishes the Allure report in Jenkins whenever test results were created.
             script {
