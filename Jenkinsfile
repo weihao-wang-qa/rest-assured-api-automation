@@ -50,11 +50,16 @@ pipeline {
                     git --version
                     chmod +x mvnw
 
-                    # This project requires Java 21 (see pom.xml).
-                    java -version 2>&1 | grep -q 'version "21\.' || {
+                    # This project requires Java 21 (see pom.xml). Avoid a regex here:
+                    # Groovy parses backslash escapes even inside a multiline Jenkins string.
+                    JAVA_VERSION_OUTPUT="$(java -version 2>&1)"
+                    case "$JAVA_VERSION_OUTPUT" in
+                        *'version "21.'*) ;;
+                        *)
                         echo 'ERROR: Java 21 is required by this project.' >&2
                         exit 1
-                    }
+                        ;;
+                    esac
                 '''
             }
         }
