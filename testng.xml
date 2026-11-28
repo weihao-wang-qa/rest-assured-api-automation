@@ -1,5 +1,5 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Article API Suite" verbose="1" parallel="tests" thread-count="3">
+<suite name="Article API Suite" verbose="1">
     <test name="Article CRUD as user1">
         <parameter name="loginUser" value="user1" />
         <parameter name="userName" value="user131131"/>

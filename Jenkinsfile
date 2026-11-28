@@ -105,6 +105,25 @@ pipeline {
             }
         }
 
+        stage('Diagnose API login') {
+            steps {
+                withCredentials([
+                    string(credentialsId: 'USER1_PASSWORD', variable: 'USER1_PASSWORD')
+                ]) {
+                    sh '''
+                        set +x
+                        docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e BASE_URL -e USER1_EMAIL -e USER1_PASSWORD hello-cicd-test-runner:local sh -c '
+                            set -eu
+                            curl -sS -o /dev/null -w "HTTP=%{http_code} DNS=%{time_namelookup} TCP=%{time_connect} TLS=%{time_appconnect} TOTAL=%{time_total}" --connect-timeout 10 --max-time 30 -H "Content-Type: application/json" -X POST --data-binary @- "$BASE_URL/users/login" <<JSON
+{"user":{"email":"$USER1_EMAIL","password":"$USER1_PASSWORD"}}
+JSON
+                            echo
+                        '
+                    '''
+                }
+            }
+        }
+
         stage('Run API tests') {
             steps {
                 withCredentials([
