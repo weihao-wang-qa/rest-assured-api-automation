@@ -1,0 +1,16 @@
+.git
+.github
+.gitlab-ci.yml
+.env
+.env.*
+!.env.example
+.m2
+.allure
+allure-results
+allure-report
+target
+test-output
+tmp
+logs
+.idea
+.vscode

@@ -1,5 +1,5 @@
 pipeline {
-    // Run this Pipeline only on an online Jenkins node labelled "qa-agent".
+    // This node supplies Git and a Docker engine; tests run inside the Docker container.
     agent {
         label 'qa-agent'
     }
@@ -49,7 +49,7 @@ pipeline {
             }
         }
 
-        stage('Verify Controller runtime') {
+        stage('Verify qa-agent runtime') {
             steps {
                 sh '''
                     set -eu
@@ -62,22 +62,19 @@ pipeline {
                     else
                         echo 'IP Addresses: unavailable on this operating system'
                     fi
-                    echo '===== Java Version ====='
-                    java -version
                     echo '===== Git Version ====='
                     git --version
-                    chmod +x mvnw
+                    echo '===== Docker Version ====='
+                    docker --version
+                '''
+            }
+        }
 
-                    # This project requires Java 21 (see pom.xml). Avoid a regex here:
-                    # Groovy parses backslash escapes even inside a multiline Jenkins string.
-                    JAVA_VERSION_OUTPUT="$(java -version 2>&1)"
-                    case "$JAVA_VERSION_OUTPUT" in
-                        *'version "21.'*) ;;
-                        *)
-                        echo 'ERROR: Java 21 is required by this project.' >&2
-                        exit 1
-                        ;;
-                    esac
+        stage('Build test runner image') {
+            steps {
+                sh '''
+                    set -eu
+                    docker build --tag hello-cicd-test-runner:local .
                 '''
             }
         }
@@ -103,7 +100,8 @@ pipeline {
                 ]) {
                     sh '''
                         set -eu
-                        ./mvnw --batch-mode --no-transfer-progress clean test
+                        # Use the qa-agent UID so generated reports remain removable by Jenkins.
+                        docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e BASE_URL -e ADMIN_EMAIL -e ADMIN_PASSWORD -e USER1_EMAIL -e USER1_PASSWORD -e USER2_EMAIL -e USER2_PASSWORD -v "$WORKSPACE:/workspace" -w /workspace hello-cicd-test-runner:local sh -c 'set -eu; java -version; git --version; chmod +x mvnw; ./mvnw --batch-mode --no-transfer-progress clean test'
                     '''
                 }
             }
