@@ -8,10 +8,10 @@ pipeline {
         skipDefaultCheckout(true)
         timestamps()
         disableConcurrentBuilds()
-        buildDiscarder(logRotator(numToKeepStr: '2', artifactNumToKeepStr: '1'))
+        buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '10'))
     }
 
-    triggers { cron('* * * * *') }
+    triggers { cron('*/30 * * * *') }
 
     // These parameters are exposed to the build as environment variables.
     // Passwords remain in Jenkins Credentials and are bound only during the test step.
